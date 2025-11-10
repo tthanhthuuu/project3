@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vietnam Travel Guide</title>
+
+  <meta name="description" content="A simple travel guide to Vietnam with highlights from Saigon, Yen Bai, Ninh Binh, Hoi An, and Da Nang.">
+  <meta name="keywords" content="Vietnam, Saigon, Yen Bai, Ninh Binh, Hoi An, Da Nang, travel">
+  <meta name="author" content="Thu Thanh Truong">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+   
+    :root {
+      --primary-color: #145374;   
+      --accent-color: #f0a35e;    
+      --bg-light: #ffeddd;
+      --text-dark: #222222;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Open Sans", Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      text-align: left;
+      line-height: 1.5; 
+    }
+
+    a {
+      color: var(--primary-color);
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-header {
+      max-width: 1000px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .hero-image {
+      position: relative;
+      border-radius: 0px;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: brightness(0.7); 
+    }
+
+    .hero-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 1.5rem;
+      text-shadow: 0 9px 9px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-text h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.4rem;
+      margin: 0 0 0.5rem;
+    }
+
+    .hero-text p {
+      max-width: 35em;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .intro {
+      margin-bottom: 2rem;
+    }
+
+    .intro h2 {
+      color: var(--primary-color);
+    }
+
+    .intro p {
+      max-width: 40em;      
+      margin: 0.5rem 0;
+    }
+
+    .facts {
+      background-color: white;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--accent-color);
+      border-radius: 4px;
+      max-width: 40em;
+    }
+
+    .facts h2 {
+      margin-top: 0;
+      color: var(--primary-color);
+    }
+
+    .facts ul {
+      padding-left: 1.2rem;
+      margin: 0.5rem 0 0;
+    }
+
+    section#attractions {
+      margin-bottom: 2.5rem;
+    }
+
+    section#attractions > h2 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .attraction {
+      background-color: white;
+      margin-bottom: 2rem;
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .attraction h3 {
+      margin-top: 0;
+      color: var(--primary-color);
+    }
+
+    .attraction p {
+      max-width: 40em;
+      margin: 0.4rem 0;
+    }
+
+    .float-image {
+      float: right;                   
+      margin: 0 0 0.5rem 1rem;
+      max-width: 45%;
+      border-radius: 4px;
+    }
+
+    .attraction img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .clearfix::after {               
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+
+    aside {
+      background-color: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      border: 1px solid #e0e0e0;
+      max-width: 40em;
+      margin-bottom: 2rem;
+    }
+
+    aside h2 {
+      margin-top: 0;
+      color: var(--primary-color);
+    }
+
+
+    footer {
+      max-width: 1000px;
+      margin: 0 auto;
+      border-top: 3px solid var(--accent-color);
+      padding: 1rem 1.25rem 2rem;
+      font-size: 0.9rem;
+      background-color: #ffffff;
+    }
+
+    footer p {
+      margin: 0.3rem 0;
+    }
+
+    .footer-columns {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .copyright {
+      font-weight: 600;
+    }
+
+  
+    @media (max-width: 700px) {
+      .float-image {
+        float: none;
+        margin: 0 0 0.5rem 0;
+        max-width: 100%;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .page-wrapper {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-image">
+      <img src="vietnam-hero.jpg"
+           alt="Small house between tall limestone cliffs reflected in still water in northern Vietnam.">
+      <div class="hero-text">
+        <h1>Vietnam Cities I Love</h1>
+        <p>
+          From lively streets and coffee shops to quiet rice fields and lantern-lit nights,
+          these are some of my favorite places across Vietnam.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main>
+      <section class="intro">
+        <h2>Why Visit Vietnam?</h2>
+        <p>
+          Vietnam offers a mix of modern cities, peaceful countryside, and long coastlines.
+          You can drink Ca Phe Sua Da by the river in Saigon, wake up to misty mountains in
+          the north, or watch lanterns glow in central Vietnam at night. Food is fresh,
+          people are friendly, and travel between cities is easier than many visitors expect.
+        </p>
+      </section>
+
+
+      <section class="facts">
+        <h2>Quick Facts</h2>
+        <ul>
+          <li><strong>Country:</strong> Vietnam</li>
+          <li><strong>Region:</strong> Southeast Asia</li>
+          <li><strong>Population:</strong> Around 100 million people</li>
+          <li><strong>Language:</strong> Vietnamese (English used in many tourist areas)</li>
+          <li><strong>Currency:</strong> Vietnamese dong (VND)</li>
+          <li><strong>Best time to visit:</strong> Generally spring and fall, but it depends on the region</li>
+        </ul>
+      </section>
+
+      <!-- Attractions Section -->
+      <section id="attractions">
+        <h2>Favorite Places in Vietnam</h2>
+
+        <!-- Saigon -->
+        <article class="attraction clearfix">
+          <h3>Ho Chi Minh City (Saigon)</h3>
+          <a href="https://en.wikipedia.org/wiki/Ho_Chi_Minh_City" target="_blank" rel="noopener">
+            <img src="saigon-skyline.jpg"
+                 alt="Saigon skyline at sunset with Bitexco Tower and city lights reflecting on the Saigon River."
+                 class="float-image">
+          </a>
+          <p>
+            Saigon is Vietnam’s largest city and feels alive almost 24/7. The skyline along
+            the Saigon River mixes glass towers with historic buildings from the French
+            colonial period.
+          </p>
+          <p>
+            Visitors can explore local markets, try endless street food, and visit sites like
+            the Central Post Office and Notre-Dame Cathedral. At night, cafes, rooftop bars,
+            and riverside walks give the city a warm glow.
+          </p>
+          <p>
+            More info:
+            <a href="https://en.wikipedia.org/wiki/Ho_Chi_Minh_City" target="_blank" rel="noopener">
+              Ho Chi Minh City on Wikipedia
+            </a>
+          </p>
+        </article>
+
+        <!-- Yen Bai -->
+        <article class="attraction clearfix">
+          <h3>Rice Terraces in Yen Bai</h3>
+          <a href="https://en.wikipedia.org/wiki/Mu_Cang_Chai_district" target="_blank" rel="noopener">
+            <img src="yen-bai-terraces.jpg"
+                 alt="Golden rice terraces in Yen Bai with morning mist and farmers walking along the curves."
+                 class="float-image">
+          </a>
+          <p>
+            In Yen Bai province, the rice terraces curve around the hills like green and gold
+            waves. During harvest season, the colors are especially beautiful in places like
+            Mu Cang Chai.
+          </p>
+          <p>
+            The area is quieter than big cities and gives visitors a chance to see village
+            life, hike, and take in cool mountain air. Sunrise and sunset are the best times
+            for views and photos.
+          </p>
+          <p>
+            More info:
+            <a href="https://en.wikipedia.org/wiki/Mu_Cang_Chai_district" target="_blank" rel="noopener">
+              Mu Cang Chai district on Wikipedia
+            </a>
+          </p>
+        </article>
+
+        <!-- Ninh Binh -->
+        <article class="attraction clearfix">
+          <h3>Ninh Binh &amp; Mua Cave Viewpoint</h3>
+          <a href="https://en.wikipedia.org/wiki/Ninh_B%C3%ACnh_province" target="_blank" rel="noopener">
+            <img src="ninh-binh-mountain.jpg"
+                 alt="Stone steps leading up a rocky mountain to a pagoda, with green fields and limestone peaks in Ninh Binh."
+                 class="float-image">
+          </a>
+          <p>
+            Ninh Binh is sometimes called “Ha Long Bay on land” because of its limestone
+            mountains and rivers that wind through rice fields. One of the most famous views
+            is from the top of Mua Cave (Hang Mua).
+          </p>
+          <p>
+            After climbing hundreds of stone steps, you can see the river, fields, and sharp
+            cliffs stretching into the distance. Boat rides in nearby Trang An or Tam Coc are
+            also popular.
+          </p>
+          <p>
+            More info:
+            <a href="https://en.wikipedia.org/wiki/Ninh_B%C3%ACnh_province" target="_blank" rel="noopener">
+              Ninh Binh province on Wikipedia
+            </a>
+          </p>
+        </article>
+
+        <!-- Hoi An -->
+        <article class="attraction clearfix">
+          <h3>Hoi An Ancient Town</h3>
+          <a href="https://en.wikipedia.org/wiki/H%E1%BB%99i_An" target="_blank" rel="noopener">
+            <img src="hoi-an-lanterns.jpg"
+                 alt="Colorful silk lanterns hanging closely together and glowing at night in Hoi An."
+                 class="float-image">
+          </a>
+          <p>
+            Hoi An is famous for its yellow shop houses, riverside cafes, and handmade
+            lanterns. At night, the old town is lit by hundreds of lanterns in different
+            colors and designs.
+          </p>
+          <p>
+            Visitors can walk through small alleys, ride a small boat on the river, shop for
+            tailor-made clothes, and try local dishes like "cao lau" and "com ga Hoi An".
+          </p>
+          <p>
+            More info:
+            <a href="https://en.wikipedia.org/wiki/H%E1%BB%99i_An" target="_blank" rel="noopener">
+              Hoi An on Wikipedia
+            </a>
+          </p>
+        </article>
+
+        <!-- Da Nang -->
+        <article class="attraction clearfix">
+          <h3>Da Nang &amp; Golden Bridge</h3>
+          <a href="https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)" target="_blank" rel="noopener">
+            <img src="da-nang-golden-bridge.jpg"
+                 alt="Golden pedestrian bridge held up by two giant stone hands above the trees in Da Nang."
+                 class="float-image">
+          </a>
+          <p>
+            Da Nang is a coastal city known for its beaches and modern bridges. In the nearby
+            Ba Na Hills area, the Golden Bridge looks like it is being held by two giant
+            stone hands rising out of the forest.
+          </p>
+          <p>
+            The cool air in the hills, the cable car ride, and the views over the mountains
+            make it a popular day trip. The city itself is also a good base for exploring
+            Hoi An and the surrounding coast.
+          </p>
+          <p>
+            More info:
+            <a href="https://en.wikipedia.org/wiki/Golden_Bridge_(Vietnam)" target="_blank" rel="noopener">
+              Golden Bridge (Vietnam) on Wikipedia
+            </a>
+          </p>
+        </article>
+      </section>
+
+      <!-- Tips -->
+      <aside>
+        <h2>Travel Tips</h2>
+        <p>
+          Distances in Vietnam can look short on the map, but mountains and traffic can make
+          travel slower. Budget extra time when moving between north, central, and south.
+        </p>
+        <p>
+          A light rain jacket, comfortable walking shoes, and an open mind will make almost
+          any trip here better. Learning simple phrases like “xin chao” and “cam on” is always
+          appreciated.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Footer with citations -->
+  <footer>
+    <div class="footer-columns">
+      <div>
+        <p class="copyright">
+          &copy; 2025 by Thu Thanh Truong. All rights reserved.
+        </p>
+        <p>
+          This page is a student web project created for practice and learning purposes.
+        </p>
+      </div>
+
+      <div>
+        <p><strong>Image Credits:</strong></p>
+        <p>
+          Vietnam hero landscape – Photo by
+          <a href="https://unsplash.com/@ruslanbardash?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Ruslan Bardash</a>
+          on
+          <a href="https://unsplash.com/photos/white-house-between-two-cliffs-8MhejqEghLk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.
+        </p>
+        <p>
+          Saigon skyline – Photo by
+          <a href="https://unsplash.com/@tronle_sg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Tron Le</a>
+          on
+          <a href="https://unsplash.com/photos/city-skyline-during-night-time-wUk2U5Wirxg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.
+        </p>
+        <p>
+          Yen Bai rice terraces – Photo by
+          <a href="https://unsplash.com/@hoachld?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Hoach Le Dinh</a>
+          on
+          <a href="https://unsplash.com/photos/green-grass-field-near-body-of-water-during-daytime-PeRt3uMmjYM?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.
+        </p>
+        <p>
+          Ninh Binh mountain view – Photo by
+          <a href="https://unsplash.com/@jcb23?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">JB</a>
+          on
+          <a href="https://unsplash.com/photos/birds-eye-view-photography-of-mountain-3VK6Urf2vE8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.
+        </p>
+        <p>
+          Hoi An lanterns – Photo by
+          <a href="https://unsplash.com/@thanhsoledas?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Thanh Soledas</a>
+          on
+          <a href="https://unsplash.com/photos/assorted-color-chinese-lanterns-at-night-XGuZ4HlC5qU?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.
+        </p>
+        <p>
+          Da Nang Golden Bridge – Photo by
+          <a href="https://unsplash.com/@bttsg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Vivu Vietnam</a>
+          on
+          <a href="https://unsplash.com/photos/an-aerial-view-of-an-amusement-park-8fmVHIh_yfw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
